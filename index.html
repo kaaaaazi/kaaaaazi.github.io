@@ -480,8 +480,12 @@ async function histFlush(){
     for(const id of lsGet(LS_QUEUE,[])){
       const p=sendPayload(id);
       if(p){
-        try{await fetch(SEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});}
-        catch(e){console.warn("Envoi différé (hors ligne ?)",e);break;}
+        try{
+          const r=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});
+          const t=(await r.text()).trim();
+          if(t!=="ok"&&t!=="doublon"){console.error("Stratzal : réponse inattendue de Google :",t.slice(0,300));break;}
+          console.log("Stratzal : partie envoyée",id,t);
+        }catch(e){console.warn("Stratzal : envoi impossible, nouvel essai plus tard",e);break;}
       }
       lsSet(LS_QUEUE,lsGet(LS_QUEUE,[]).filter(x=>x!==id));
     }
