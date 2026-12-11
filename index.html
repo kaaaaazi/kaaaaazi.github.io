@@ -456,7 +456,7 @@ function exportCsv(){
   }catch(e){console.error(e);alert("Échec de l'export CSV.");}
 }
 /* ===== Envoi automatique des parties terminées vers Google Sheets (Apps Script) ===== */
-const SEND_URL="https://script.google.com/macros/s/AKfycbwHoja_-gtnSYXcM6g1dIewzXs5JaNJoPbpox2iZcfxkLq-9gqmJNDR35v3KLC6NBt1/exec";            // <- colle ici l'URL de l'application web Apps Script (se termine par /exec)
+const SEND_URL="https://script.google.com/macros/s/AKfycbyJkXEbq2VW-7sJvxXIqSGwENOzhtWFi6io05iBOO_hnqroowFPmYkb3PGr9i_jeGjM/exec";            // <- colle ici l'URL de l'application web Apps Script (se termine par /exec)
 const SEND_SECRET="Strategie3D"; // <- doit être identique à SECRET dans le script Google
 const LS_QUEUE="stratzal_queue_v1", LS_CLIENT="stratzal_client_v1";
 let sending=false;
